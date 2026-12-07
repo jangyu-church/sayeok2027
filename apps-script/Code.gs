@@ -12,6 +12,7 @@ const SHEET = {
   mokjang: '목장목록',
   config: '설정'
 };
+const SHEET_ID = '1Oq5ovT30vtj1WqilKTbM9BgnpgQJVn8SMpCPYoaWty8'; // 「2027 사역신청서」 시트
 const TZ = 'Asia/Seoul';
 const ACTIVE = '접수';
 const OLD = '이전 신청';
@@ -45,8 +46,12 @@ function out_(obj) {
 
 /* ───────── 설정·목록 읽기 ───────── */
 
+function ss_() {
+  return SpreadsheetApp.openById(SHEET_ID);
+}
+
 function sheet_(name) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  const sh = ss_().getSheetByName(name);
   if (!sh) throw new Error('시트 탭을 찾을 수 없습니다: ' + name);
   return sh;
 }
@@ -248,7 +253,7 @@ function adminData_(pin) {
   const st = openState_(s);
   return { ok: true, open: st.open, deadline: st.deadline || '', total: applicants.length,
     ministries: ms, applicants: applicants,
-    sheetUrl: SpreadsheetApp.getActiveSpreadsheet().getUrl() };
+    sheetUrl: ss_().getUrl() };
 }
 
 /* 배포 전에 한 번 눌러 보면 권한 승인 창이 뜹니다. */
