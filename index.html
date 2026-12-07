@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 사역신청서 · 장유중앙교회</title>
+<meta name="theme-color" content="#1F4F45">
+<meta name="description" content="장유중앙교회 2027년 사역 신청">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="사역신청">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --green:#1F4F45; --green2:#2E7D62; --fresh:#3FA37A; --mint:#E6F3EC;
+  --gold:#C99A3B; --cream:#FAF7F0; --ink:#1E2421; --sub:#5B6660; --line:#DCD8CC;
+  --red:#C0392B; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:18px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 140px}
+.hide{display:none!important}
+
+/* 머리 */
+.hero{background:linear-gradient(160deg,#173D35 0%,var(--green) 55%,var(--green2) 100%);color:#fff;padding:34px 22px 30px;border-radius:0 0 28px 28px;margin:0 -18px 18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,59,.35),transparent 70%)}
+.church{font-size:.85rem;opacity:.85;letter-spacing:.04em}
+.hero h1{margin:6px 0 10px;font-size:1.9rem;line-height:1.25;font-weight:800}
+.motto{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
+.motto small{display:block;font-size:.72rem;font-weight:400;opacity:.85;letter-spacing:.06em}
+.intro{margin:14px 0 0;font-size:.98rem;opacity:.95;position:relative;z-index:1}
+.deadline{margin-top:10px;font-size:.85rem;color:#F3E2B8}
+
+/* 카드 */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.step b{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-size:.95rem;flex:none}
+.step h2{margin:0;font-size:1.2rem}
+.help{color:var(--sub);font-size:.88rem;margin:-6px 0 12px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+label.f .req{color:var(--red);margin-left:3px}
+input[type=text],input[type=tel],select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 14px;background:#fff;font-size:1.05rem;outline:none;transition:border .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--fresh)}
+textarea{min-height:92px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:1rem;cursor:pointer;user-select:none}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+
+/* 사역 */
+.field{margin:18px 0 8px;font-weight:800;color:var(--green);font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.field:before{content:"";width:6px;height:18px;border-radius:3px;background:var(--gold)}
+.mgrid{display:grid;gap:10px}
+.min{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.min .box{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #B9B3A4;display:flex;align-items:center;justify-content:center;margin-top:2px;font-weight:900;color:#fff}
+.min .t{font-weight:800;font-size:1.08rem}
+.min .d{color:var(--sub);font-size:.88rem;line-height:1.45;margin-top:2px}
+.min .badge{display:inline-block;margin-top:6px;font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--mint);color:var(--green2);font-weight:700}
+.min .badge.need{background:#FDECEA;color:var(--red)}
+.min.on{border-color:var(--fresh);background:var(--mint)}
+.min.on .box{background:var(--fresh);border-color:var(--fresh)}
+.min.closed{opacity:.5;cursor:not-allowed}
+
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.agree input{width:26px;height:26px;margin-top:3px;accent-color:var(--green);flex:none}
+.agree span{font-size:.92rem;color:var(--sub)}
+.agree b{color:var(--ink)}
+
+/* 아래 고정 버튼 */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(250,247,240,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .cnt{font-size:.9rem;color:var(--sub);min-width:76px;line-height:1.3}
+.bar .cnt b{display:block;color:var(--green);font-size:1.15rem}
+.btn{border:0;border-radius:16px;padding:16px 18px;font-size:1.1rem;font-weight:800;cursor:pointer;background:var(--green);color:#fff;width:100%}
+.btn:disabled{background:#A9B5AF}
+.btn.ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn.gold{background:var(--gold)}
+
+/* 설치 카드 */
+.install{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:var(--radius);padding:14px 14px;margin:0 0 16px;position:relative}
+.install img{width:58px;height:58px;border-radius:14px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.install .t{font-weight:800;font-size:1rem;line-height:1.35}
+.install .s{font-size:.82rem;color:var(--sub)}
+.install button.go{margin-top:8px;border:0;background:var(--gold);color:#fff;font-weight:800;border-radius:12px;padding:9px 14px;font-size:.95rem;cursor:pointer}
+.install .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:1.3rem;color:#999;cursor:pointer;padding:4px 8px}
+.kakao{background:#FFF7D6;border:1px solid #F1D46B;border-radius:14px;padding:12px 14px;font-size:.9rem;margin:0 0 16px}
+.kakao a{color:#7A5A00;font-weight:800}
+
+/* 팝업 */
+.modal{position:fixed;inset:0;background:rgba(20,30,26,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{background:#fff;width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h3{margin:0 0 12px;font-size:1.25rem}
+.sum{background:var(--cream);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.95rem}
+.sum div{display:flex;gap:10px;padding:3px 0}
+.sum div span:first-child{color:var(--sub);min-width:84px;flex:none}
+.row2{display:flex;gap:10px;margin-top:6px}
+.guide ol{padding-left:22px;margin:8px 0}
+.guide li{margin:8px 0}
+.guide .k{display:inline-block;background:var(--mint);border-radius:8px;padding:0 8px;font-weight:800;color:var(--green)}
+
+/* 완료 */
+.done{text-align:center;padding:30px 10px 10px}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--fresh);color:#fff;font-size:2.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done h2{margin:0 0 6px;font-size:1.5rem}
+.verse{background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;margin:18px 0;text-align:left;font-size:.98rem}
+.verse cite{display:block;margin-top:6px;color:var(--sub);font-style:normal;font-size:.85rem}
+.notice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:12px;font-size:.95rem;z-index:60;max-width:88%;text-align:center}
+.foot{text-align:center;color:#9A958A;font-size:.8rem;margin:24px 0}
+.foot a{color:#9A958A}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-5px}
+.loading{text-align:center;padding:50px 0;color:var(--sub)}
+.loading .spin{border-color:#ddd;border-top-color:var(--green)}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* 관리 */
+.adm-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--green);line-height:1.2}
+.stat span{font-size:.8rem;color:var(--sub)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:12px;padding:10px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--green);color:#fff}
+.mrow{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.mrow summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;cursor:pointer;gap:10px}
+.mrow summary::-webkit-details-marker{display:none}
+.mrow .nm{font-weight:800}
+.mrow .nm small{display:block;font-weight:400;color:var(--sub);font-size:.78rem}
+.pill{font-size:.85rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--mint);color:var(--green2);white-space:nowrap}
+.pill.short{background:#FDECEA;color:var(--red)}
+.pill.zero{background:#EEE;color:#888}
+.plist{border-top:1px solid var(--line);padding:6px 14px 12px}
+.p{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #E8E4DA;gap:8px}
+.p:last-child{border-bottom:0}
+.p .who{font-weight:700}
+.p .who small{font-weight:400;color:var(--sub);margin-left:6px;font-size:.8rem}
+.p a{color:var(--green2);font-weight:700;text-decoration:none;white-space:nowrap;font-size:.92rem}
+.acard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;font-size:.92rem}
+.acard .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.acard .h b{font-size:1.02rem}
+.acard .m{color:var(--green2);font-weight:700}
+.acard .o{color:var(--sub);font-size:.84rem}
+.field-h{margin:16px 0 8px;font-weight:800;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="hero">
+    <div class="church">장유중앙교회</div>
+    <h1 id="title">2027 사역신청서</h1>
+    <div class="motto">주의 영으로 새롭게 하소서<small>LESS NOISE, DEEPER GRACE</small></div>
+    <p class="intro" id="intro"></p>
+    <div class="deadline" id="deadline"></div>
+  </header>
+
+  <div class="kakao hide" id="kakao">카카오톡 안에서 열렸습니다. 바탕화면에 설치하려면 <a href="#" id="openExt">다른 브라우저로 열기</a>를 눌러 주세요.</div>
+
+  <div class="install hide" id="install">
+    <img src="icons/icon-192.png" alt="">
+    <div>
+      <div class="t">휴대폰 바탕화면에 설치하기</div>
+      <div class="s">한 번 설치하면 앱처럼 바로 열립니다.</div>
+      <button class="go" id="installBtn">바탕화면에 설치</button>
+    </div>
+    <button class="x" id="installX" aria-label="닫기">×</button>
+  </div>
+
+  <main id="main"><div class="loading"><span class="spin"></span><p>사역 목록을 불러오는 중입니다…</p></div></main>
+
+  <div class="foot">장유중앙교회 · 2027 사역신청 &nbsp;|&nbsp; <a href="?admin">관리</a></div>
+</div>
+
+<div class="bar hide" id="bar"><div class="in">
+  <div class="cnt">고른 사역<b id="cnt">0개</b></div>
+  <button class="btn" id="submitBtn">신청서 내기</button>
+</div></div>
+
+<div class="modal hide" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ★ 앱스 스크립트 웹 앱 주소를 여기에 넣으세요 (…/exec 로 끝나는 주소) */
+const API_URL = '';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES = ['성도','집사','권사','장로','청년','청소년'];
+const TIMES = ['주일 오전','주일 오후','수요일','금요일 저녁','토요일','평일 낮','평일 저녁'];
+const LS_KEY = 'sayeok2027_last';
+const S = { cfg:null, picked:new Set(), role:'', times:new Set() };
+
+function toast(msg, ms){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), ms||2600); }
+function openModal(html){ $('#sheet').innerHTML=html; $('#modal').classList.remove('hide'); }
+function closeModal(){ $('#modal').classList.add('hide'); }
+$('#modal').addEventListener('click', e => { if(e.target.id==='modal') closeModal(); });
+
+async function api(body){
+  const opt = body ? { method:'POST', body:JSON.stringify(body) } : {};
+  const r = await fetch(API_URL + (body ? '' : ('?t=' + Date.now())), opt);
+  return r.json();
+}
+
+/* ───────── 신청 화면 ───────── */
+async function loadForm(){
+  if(!/\/exec$/.test(API_URL)){ $('#main').innerHTML = `<div class="notice"><h2>준비 중입니다</h2><p>곧 신청을 받습니다.</p></div>`; return; }
+  try{
+    const cfg = await api();
+    if(!cfg.ok) throw new Error(cfg.error||'불러오기 실패');
+    S.cfg = cfg;
+    if(cfg.intro) $('#intro').textContent = cfg.intro;
+    if(cfg.deadline){ const d=cfg.deadline.split('-'); $('#deadline').textContent = '신청 마감: ' + (+d[1]) + '월 ' + (+d[2]) + '일'; }
+    if(!cfg.open){ $('#main').innerHTML = `<div class="notice"><h2>${esc(cfg.reason||'사역 신청이 마감되었습니다.')}</h2><p>신청해 주신 모든 분께 감사드립니다.<br>문의는 담임목사님께 해 주세요.</p></div>`; return; }
+    renderForm();
+  }catch(err){
+    $('#main').innerHTML = `<div class="notice"><h2>연결이 잠시 원활하지 않습니다</h2><p>잠시 후 다시 열어 주세요.</p><button class="btn" onclick="location.reload()">다시 불러오기</button></div>`;
+  }
+}
+
+function renderForm(prefill){
+  const cfg = S.cfg, p = prefill || {};
+  S.picked = new Set((p.ministries||[]).filter(n => cfg.ministries.some(m => m.name===n && m.open)));
+  S.role = p.role || ''; S.times = new Set(p.times||[]);
+  const groups = [];
+  cfg.ministries.forEach(m => { let g = groups.find(x => x.field===m.field); if(!g){ g={field:m.field,items:[]}; groups.push(g); } g.items.push(m); });
+  const mok = cfg.mokjangs || [];
+  const mokSel = p.mokjang && !mok.includes(p.mokjang) && p.mokjang!=='목장 없음' ? '__etc' : (p.mokjang||'');
+
+  $('#main').innerHTML = `
+  <section class="card">
+    <div class="step"><b>1</b><h2>나의 정보</h2></div>
+    <label class="f" for="name">이름<span class="req">*</span></label>
+    <input type="text" id="name" autocomplete="name" placeholder="홍길동" value="${esc(p.name)}">
+    <label class="f" for="phone">휴대폰 번호<span class="req">*</span></label>
+    <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" value="${esc(p.phone)}">
+    <label class="f">직분</label>
+    <div class="chips" id="roles">${ROLES.map(r=>`<button type="button" class="chip${S.role===r?' on':''}" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+    <label class="f" for="mokjang">목장</label>
+    <select id="mokjang">
+      <option value="">목장을 골라 주세요</option>
+      ${mok.map(m=>`<option${mokSel===m?' selected':''}>${esc(m)}</option>`).join('')}
+      <option value="목장 없음"${mokSel==='목장 없음'?' selected':''}>아직 목장이 없어요</option>
+      <option value="__etc"${mokSel==='__etc'?' selected':''}>직접 적기</option>
+    </select>
+    <input type="text" id="mokEtc" class="${mokSel==='__etc'?'':'hide'}" style="margin-top:8px" placeholder="목장 이름" value="${mokSel==='__etc'?esc(p.mokjang):''}">
+  </section>
+
+  <section class="card">
+    <div class="step"><b>2</b><h2>섬기고 싶은 사역</h2></div>
+    <p class="help">여러 개 고르셔도 됩니다. 처음 해 보는 사역도 괜찮습니다.</p>
+    ${groups.map(g=>`<div class="field">${esc(g.field)}</div><div class="mgrid">${g.items.map(mCard).join('')}</div>`).join('')}
+  </section>
+
+  <section class="card">
+    <div class="step"><b>3</b><h2>섬길 수 있는 때</h2></div>
+    <p class="help">해당하는 때를 모두 눌러 주세요.</p>
+    <div class="chips" id="times">${TIMES.map(t=>`<button type="button" class="chip${S.times.has(t)?' on':''}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  </section>
+
+  <section class="card">
+    <div class="step"><b>4</b><h2>조금 더 알려 주세요</h2></div>
+    <p class="help">적지 않으셔도 됩니다.</p>
+    <label class="f" for="prev">2026년에 섬긴 사역</label>
+    <input type="text" id="prev" placeholder="예: 주방 봉사, 목자" value="${esc(p.prev)}">
+    <label class="f" for="gifts">은사·경험·할 줄 아는 것</label>
+    <textarea id="gifts" placeholder="예: 피아노 연주, 사진 촬영, 운전, 요리">${esc(p.gifts)}</textarea>
+    <label class="f" for="memo">목사님께 하고 싶은 말</label>
+    <textarea id="memo" placeholder="기도 제목이나 바라는 점을 적어 주세요">${esc(p.memo)}</textarea>
+  </section>
+
+  <section class="card">
+    <label class="agree"><input type="checkbox" id="agree"${p.name?' checked':''}>
+      <span><b>개인정보 사용에 동의합니다.</b><br>이름·연락처는 2027년 사역 배정과 연락을 위해서만 교회 안에서 사용합니다.</span></label>
+  </section>`;
+
+  $('#bar').classList.remove('hide');
+  bindForm(); updateCount();
+}
+
+function mCard(m){
+  let badge = '';
+  if(!m.open) badge = '<span class="badge">모집 마감</span>';
+  else if(m.need){ const left = Math.max(0, m.need - m.count); badge = left>0 ? `<span class="badge need">${left}명 더 필요해요</span>` : `<span class="badge">필요 인원 채워짐 · 함께해도 좋아요</span>`; }
+  const on = S.picked.has(m.name);
+  return `<button type="button" class="min${on?' on':''}${m.open?'':' closed'}" data-m="${esc(m.name)}" ${m.open?'':'disabled'} aria-pressed="${on}">
+    <span class="box">${on?'✓':''}</span>
+    <span><div class="t">${esc(m.name)}</div>${m.desc?`<div class="d">${esc(m.desc)}</div>`:''}${badge}</span></button>`;
+}
+
+function bindForm(){
+  $('#roles').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.v; S.role = S.role===v ? '' : v; document.querySelectorAll('#roles .chip').forEach(x=>x.classList.toggle('on', x.dataset.v===S.role)); });
+  $('#times').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.v; S.times.has(v)?S.times.delete(v):S.times.add(v); b.classList.toggle('on'); });
+  document.querySelectorAll('.min').forEach(b => b.addEventListener('click', () => {
+    const n=b.dataset.m; if(b.disabled) return;
+    S.picked.has(n)?S.picked.delete(n):S.picked.add(n);
+    const on=S.picked.has(n); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.querySelector('.box').textContent = on?'✓':'';
+    updateCount();
+  }));
+  $('#mokjang').addEventListener('change', e => { $('#mokEtc').classList.toggle('hide', e.target.value!=='__etc'); if(e.target.value==='__etc') $('#mokEtc').focus(); });
+  $('#phone').addEventListener('input', e => { e.target.value = fmtPhone(e.target.value); });
+}
+
+function fmtPhone(v){
+  const d = v.replace(/\D/g,'').slice(0,11);
+  if(d.length<4) return d;
+  if(d.length<8) return d.slice(0,3)+'-'+d.slice(3);
+  if(d.length===10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+}
+function updateCount(){ $('#cnt').textContent = S.picked.size + '개'; }
+
+function collect(){
+  const mokV = $('#mokjang').value;
+  return {
+    name: $('#name').value.trim(), phone: $('#phone').value.trim(), role: S.role,
+    mokjang: mokV==='__etc' ? $('#mokEtc').value.trim() : mokV,
+    ministries: S.cfg.ministries.filter(m=>S.picked.has(m.name)).map(m=>m.name),
+    times: TIMES.filter(t=>S.times.has(t)),
+    prev: $('#prev').value.trim(), gifts: $('#gifts').value.trim(), memo: $('#memo').value.trim(),
+    agree: $('#agree').checked
+  };
+}
+
+$('#submitBtn').addEventListener('click', () => {
+  if(!S.cfg) return;
+  const d = collect();
+  const digits = d.phone.replace(/\D/g,'');
+  if(!d.name){ toast('이름을 적어 주세요.'); $('#name').focus(); return; }
+  if(digits.length<10){ toast('휴대폰 번호를 확인해 주세요.'); $('#phone').focus(); return; }
+  if(!d.ministries.length){ toast('섬기고 싶은 사역을 하나 이상 골라 주세요.'); document.querySelector('.mgrid').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if(!d.agree){ toast('개인정보 사용에 동의해 주세요.'); $('#agree').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  openModal(`<h3>이대로 신청할까요?</h3>
+    <div class="sum">
+      <div><span>이름</span><b>${esc(d.name)}</b></div>
+      <div><span>연락처</span><span>${esc(d.phone)}</span></div>
+      ${d.role?`<div><span>직분</span><span>${esc(d.role)}</span></div>`:''}
+      ${d.mokjang?`<div><span>목장</span><span>${esc(d.mokjang)}</span></div>`:''}
+      <div><span>신청 사역</span><b style="color:var(--green)">${d.ministries.map(esc).join(', ')}</b></div>
+      ${d.times.length?`<div><span>섬길 때</span><span>${d.times.map(esc).join(', ')}</span></div>`:''}
+    </div>
+    <div class="row2"><button class="btn ghost" id="mBack">고치기</button><button class="btn" id="mGo">신청하기</button></div>`);
+  $('#mBack').onclick = closeModal;
+  $('#mGo').onclick = async () => {
+    const b = $('#mGo'); b.disabled = true; b.innerHTML = '<span class="spin"></span> 보내는 중';
+    try{
+      const r = await api(d);
+      if(!r.ok) throw new Error(r.error||'저장하지 못했습니다.');
+      const save = Object.assign({}, d, { id:r.id, stamp:r.stamp }); delete save.agree;
+      try{ localStorage.setItem(LS_KEY, JSON.stringify(save)); }catch(e){}
+      closeModal(); showDone(save, r.updated);
+    }catch(err){
+      b.disabled = false; b.textContent = '다시 보내기';
+      toast(err.message && !/fetch/i.test(err.message) ? err.message : '보내지 못했습니다. 인터넷 연결을 확인해 주세요.', 3500);
+    }
+  };
+});
+
+function showDone(d, updated){
+  $('#bar').classList.add('hide');
+  window.scrollTo({top:0});
+  $('#main').innerHTML = `<div class="done">
+    <div class="ok">✓</div>
+    <h2>${updated?'신청 내용을 고쳤습니다':'신청해 주셔서 감사합니다'}</h2>
+    <p>${esc(d.name)} 성도님, 2027년 함께 섬길 자리로<br><b style="color:var(--green)">${d.ministries.map(esc).join(', ')}</b>을 신청하셨습니다.</p>
+    <div class="verse">각각 은사를 받은 대로 하나님의 여러 가지 은혜를 맡은 선한 청지기 같이 서로 봉사하라<cite>베드로전서 4:10 (개역개정)</cite></div>
+    <p class="help" style="margin:0 0 16px">배정이 정해지면 교회에서 따로 연락드립니다.<br>바꾸고 싶으면 아래 버튼으로 고쳐서 다시 내시면 됩니다.</p>
+    <button class="btn ghost" id="editBtn">신청 내용 고치기</button>
+  </div>`;
+  $('#editBtn').onclick = () => { renderForm(d); window.scrollTo({top:0}); };
+}
+
+function showAlready(d){
+  $('#main').innerHTML = `<div class="done">
+    <div class="ok">✓</div>
+    <h2>이미 신청하셨습니다</h2>
+    <p>${esc(d.name)} 성도님의 신청 사역<br><b style="color:var(--green)">${(d.ministries||[]).map(esc).join(', ')}</b></p>
+    <div class="row2" style="margin-top:18px"><button class="btn ghost" id="editBtn">고치기</button><button class="btn" id="newBtn">가족 신청하기</button></div>
+    <p class="help" style="margin-top:12px">가족 신청은 이름과 번호를 새로 적으면 따로 접수됩니다.</p>
+  </div>`;
+  $('#editBtn').onclick = () => { renderForm(d); };
+  $('#newBtn').onclick = () => { renderForm(); };
+}
+
+/* ───────── 관리 화면 ───────── */
+function adminGate(){
+  $('#title').textContent = '사역신청 관리';
+  $('#intro').textContent = '신청 현황을 사역별·신청자별로 봅니다.';
+  const saved = sessionStorage.getItem('sayeok_pin');
+  if(saved){ loadAdmin(saved); return; }
+  $('#main').innerHTML = `<section class="card"><div class="step"><b>🔒</b><h2>관리 비밀번호</h2></div>
+    <input type="tel" id="pin" inputmode="numeric" placeholder="비밀번호" autocomplete="off">
+    <button class="btn" id="pinGo" style="margin-top:12px">들어가기</button>
+    <p class="help" style="margin-top:12px">비밀번호는 구글 시트 [설정] 탭에서 바꿀 수 있습니다.</p></section>`;
+  const go = () => loadAdmin($('#pin').value.trim());
+  $('#pinGo').onclick = go; $('#pin').onkeydown = e => { if(e.key==='Enter') go(); };
+}
+
+async function loadAdmin(pin){
+  $('#main').innerHTML = '<div class="loading"><span class="spin"></span><p>현황을 불러오는 중…</p></div>';
+  try{
+    const r = await api({ action:'admin', pin });
+    if(!r.ok){ sessionStorage.removeItem('sayeok_pin'); toast(r.error||'비밀번호를 확인해 주세요.'); adminGate(); return; }
+    sessionStorage.setItem('sayeok_pin', pin);
+    renderAdmin(r, 'm');
+  }catch(e){ $('#main').innerHTML = `<div class="notice"><h2>불러오지 못했습니다</h2><button class="btn" onclick="location.reload()">다시 시도</button></div>`; }
+}
+
+function renderAdmin(r, tab){
+  const ms = r.ministries;
+  const shortCnt = ms.filter(m=>m.open && m.need && m.count<m.need).length;
+  const groups = [];
+  ms.forEach(m => { let g=groups.find(x=>x.field===m.field); if(!g){g={field:m.field,items:[]};groups.push(g);} g.items.push(m); });
+  const pill = m => { if(!m.need) return `<span class="pill${m.count?'':' zero'}">${m.count}명</span>`; const s=m.count<m.need; return `<span class="pill${s?' short':''}">${m.count} / ${m.need}명</span>`; };
+  const mView = groups.map(g=>`<div class="field-h">${esc(g.field)}</div>` + g.items.map(m=>`
+    <details class="mrow"><summary><span class="nm">${esc(m.name)}${m.open?'':' <small>모집 마감</small>'}${m.need&&m.count<m.need?`<small>${m.need-m.count}명 더 필요</small>`:''}</span>${pill(m)}</summary>
+    <div class="plist">${m.people.length ? m.people.map(p=>`<div class="p"><span class="who">${esc(p.name)}<small>${esc([p.role,p.mokjang].filter(Boolean).join(' · '))}</small></span><a href="tel:${esc(p.phone)}">${esc(p.phone)}</a></div>`).join('') + `<button class="btn ghost" style="margin-top:10px;padding:10px;font-size:.95rem" data-copy="${esc(m.name)}">명단 복사</button>` : '<div class="p"><span class="o" style="color:var(--sub)">아직 신청자가 없습니다.</span></div>'}</div></details>`).join('')).join('');
+  const aView = r.applicants.length ? r.applicants.map(a=>`<div class="acard"><div class="h"><b>${esc(a.name)} <small style="font-weight:400;color:var(--sub)">${esc([a.role,a.mokjang].filter(Boolean).join(' · '))}</small></b><a href="tel:${esc(a.phone)}" style="color:var(--green2);font-weight:700;text-decoration:none">${esc(a.phone)}</a></div>
+    <div class="m">${esc(a.ministries)}</div>
+    ${a.times?`<div class="o">섬길 때: ${esc(a.times)}</div>`:''}${a.prev?`<div class="o">2026 사역: ${esc(a.prev)}</div>`:''}${a.gifts?`<div class="o">은사: ${esc(a.gifts)}</div>`:''}${a.memo?`<div class="o">하고 싶은 말: ${esc(a.memo)}</div>`:''}${a.assigned?`<div class="o"><b>배정: ${esc(a.assigned)}</b></div>`:''}
+    <div class="o" style="margin-top:4px;font-size:.76rem">${esc(a.at)} 접수</div></div>`).join('') : '<div class="notice">아직 신청자가 없습니다.</div>';
+
+  $('#main').innerHTML = `
+    <div class="adm-top">
+      <div class="stat"><b>${r.total}</b><span>신청한 분</span></div>
+      <div class="stat"><b>${ms.reduce((a,m)=>a+m.count,0)}</b><span>사역 신청 수</span></div>
+      <div class="stat"><b style="color:${shortCnt?'var(--red)':'var(--green)'}">${shortCnt}</b><span>모자란 사역</span></div>
+    </div>
+    <p class="help" style="margin:0 0 12px">${r.open?'신청 받는 중':'신청 마감됨'}${r.deadline?' · 마감 '+esc(r.deadline):''} · <a href="${esc(r.sheetUrl)}" target="_blank" rel="noopener">구글 시트 열기</a></p>
+    <div class="tabs"><button data-t="m" class="${tab==='m'?'on':''}">사역별</button><button data-t="a" class="${tab==='a'?'on':''}">신청자별</button></div>
+    <div>${tab==='m'?mView:aView}</div>
+    <button class="btn ghost" id="refresh" style="margin-top:14px">새로고침</button>`;
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>renderAdmin(r,b.dataset.t));
+  $('#refresh').onclick = () => loadAdmin(sessionStorage.getItem('sayeok_pin'));
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+    const m = ms.find(x=>x.name===b.dataset.copy);
+    const txt = `[2027 ${m.name}] ${m.people.length}명\n` + m.people.map(p=>`${p.name} ${p.phone}`).join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast('명단을 복사했습니다.')).catch(()=>{ openModal(`<h3>${esc(m.name)} 명단</h3><textarea style="min-height:200px">${esc(txt)}</textarea><button class="btn" style="margin-top:10px" onclick="closeModal()">닫기</button>`); });
+  });
+}
+
+/* ───────── 바탕화면 설치 ───────── */
+let deferredPrompt = null;
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const isKakao = /KAKAOTALK/i.test(ua);
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+function setupInstall(){
+  if(isStandalone) return;
+  if(isKakao){
+    $('#kakao').classList.remove('hide');
+    $('#openExt').onclick = e => { e.preventDefault(); location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); };
+  }
+  let dismissed = false; try{ dismissed = localStorage.getItem('sayeok_install_x') === '1'; }catch(e){}
+  if(!dismissed) $('#install').classList.remove('hide');
+  $('#installX').onclick = () => { $('#install').classList.add('hide'); try{ localStorage.setItem('sayeok_install_x','1'); }catch(e){} };
+  $('#installBtn').onclick = async () => {
+    if(deferredPrompt){ deferredPrompt.prompt(); const c = await deferredPrompt.userChoice; deferredPrompt = null; if(c.outcome==='accepted'){ $('#install').classList.add('hide'); toast('바탕화면에 설치되었습니다.'); } return; }
+    showInstallGuide();
+  };
+}
+function showInstallGuide(){
+  const ios = `<ol><li>화면 아래(또는 위)의 <span class="k">공유 ⬆︎</span> 버튼을 누릅니다.</li><li>목록을 올려 <span class="k">홈 화면에 추가</span>를 누릅니다.</li><li>오른쪽 위 <span class="k">추가</span>를 누르면 끝입니다.</li></ol><p class="help">사파리에서 열어야 보입니다.</p>`;
+  const andr = `<ol><li>화면 오른쪽 위 <span class="k">⋮</span> (삼성 인터넷은 아래 <span class="k">≡</span>) 메뉴를 누릅니다.</li><li><span class="k">홈 화면에 추가</span> 또는 <span class="k">앱 설치</span>를 누릅니다.</li><li><span class="k">설치</span>(추가)를 누르면 바탕화면에 생깁니다.</li></ol>`;
+  openModal(`<div class="guide"><h3>바탕화면에 설치하는 방법</h3>${isIOS?ios:andr}<button class="btn" onclick="closeModal()">알겠습니다</button></div>`);
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if(!isStandalone){ let x=false; try{x=localStorage.getItem('sayeok_install_x')==='1';}catch(_){} if(!x) $('#install').classList.remove('hide'); } });
+window.addEventListener('appinstalled', () => $('#install').classList.add('hide'));
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ───────── 시작 ───────── */
+setupInstall();
+if(/[?&]admin/.test(location.search)){
+  $('#install').classList.add('hide');
+  adminGate();
+}else{
+  let last = null; try{ last = JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
+  loadForm().then(() => { if(last && S.cfg && S.cfg.open){ $('#bar').classList.add('hide'); showAlready(last); } });
+}
+</script>
+</body>
+</html>
